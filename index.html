@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Wizard Portfolio</title>
+
+  <style>
+
+
+
+#vignette {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+
+  background: radial-gradient(
+    circle at center,
+    rgba(0,0,0,0) 45%,
+    rgba(0,0,0,0.35) 75%,
+    rgba(0,0,0,0.6) 100%
+  );
+}
+
+
+    body {
+      margin: 0;
+      overflow: hidden;
+      background: #050814;
+      font-family: system-ui, sans-serif;
+    }
+
+    canvas {
+      display: block;
+    }
+
+    /* ================= BALONCUKLAR ================= */
+
+#ui-bubbles {
+  position: absolute;
+  top: 48%;
+  left: 46%;
+  transform: translate(-50%, -50%);
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+
+.bubble {
+  position: absolute;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.12);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.18);
+  color: white;
+  text-decoration: none;
+  pointer-events: auto;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  /* 🔴 KİLİT NOKTA */
+  transform: translate(var(--x), var(--y));
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+
+    .bubble:hover {
+      transform: scale(1.08) translateY(-4px);
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    .bubble span {
+      font-size: 13px;
+      margin-top: 6px;
+      opacity: 0.9;
+    }
+
+   
+/* KARAKTER ETRAFINDA DAİRESEL KONUM */
+
+.pos-github {
+  --x: -140px;
+  --y: -120px;
+}
+
+.pos-linkedin {
+  --x: 140px;
+  --y: -120px;
+}
+
+.pos-cv {
+  --x: 140px;
+  --y: 120px;
+}
+
+.pos-projects {
+  --x: -140px;
+  --y: 120px;
+}
+
+
+
+
+    .bubble img {
+  width: 34px;
+  height: 34px;
+  margin-bottom: 6px;
+}
+
+/* ================= FLOAT ANİMASYONU ================= */
+
+@keyframes float {
+  0%   { transform: translate(var(--x), var(--y)) translateY(0); }
+  50%  { transform: translate(var(--x), var(--y)) translateY(-10px); }
+  100% { transform: translate(var(--x), var(--y)) translateY(0); }
+}
+
+.float1 { animation: float 5s ease-in-out infinite; }
+.float2 { animation: float 6s ease-in-out infinite; }
+.float3 { animation: float 7s ease-in-out infinite; }
+.float4 { animation: float 6.5s ease-in-out infinite; }
+
+
+  </style>
+
+  <!-- 🔴 IMPORT MAP -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.158.0/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.158.0/examples/jsm/"
+    }
+  }
+  </script>
+
+</head>
+
+<body>
+
+  <!-- THREE.JS CANVAS -->
+  <canvas id="three"></canvas>
+
+  <div id="vignette"></div>
+
+
+  <!-- ================= UI BALONCUKLAR ================= -->
+  <div id="ui-bubbles">
+
+  <a href="https://github.com/busracck"
+     target="_blank"
+     class="bubble pos-github float1">
+    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" />
+    <span>GitHub</span>
+  </a>
+
+  <a href="https://www.linkedin.com/in/busracckb/"
+     target="_blank"
+     class="bubble pos-linkedin float2">
+    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linkedin/linkedin-original.svg" />
+    <span>LinkedIn</span>
+  </a>
+
+  <a href="cv.pdf"
+     target="_blank"
+     class="bubble pos-cv float3">
+    <img src="https://cdn-icons-png.flaticon.com/512/337/337946.png" />
+    <span>CV</span>
+  </a>
+
+  <!-- YENİ: PROJECTS -->
+  <a href="projects.html"
+     class="bubble pos-projects float4">
+    <img src="https://cdn-icons-png.flaticon.com/512/1828/1828919.png" />
+    <span>Projects</span>
+  </a>
+
+</div>
+
+
+  <!-- THREE.JS -->
+  <script type="module" src="main.js"></script>
+
+</body>
+</html>
